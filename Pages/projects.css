@@ -1,0 +1,289 @@
+/* ================= FONT ================== */
+
+@font-face {
+  font-family: 'Geist';
+  src: url('../Fonts/Geist-Regular.ttf');
+}
+
+/* ================= RESET ================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 10px;
+  background: #000000;
+  color: #ff0000;
+  font-family: 'Geist', sans-serif;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+a{
+  color:#ff0000;
+  text-decoration: underline;
+}
+
+/* ================ NAVBAR (MOBILE) ================ */
+
+.navbar a {
+  text-decoration: none;
+}
+
+.navbar {
+  width: calc(100% - 20px);
+  justify-content: space-between;
+  position: absolute; /* Attiva l'uso dello z-index */
+  z-index: 10;
+}
+
+.nav-about {
+  width: 100%;
+  text-align: center;
+  border-bottom: #ff0000 solid 1px;
+
+}
+
+.nav-projects {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: #ff0000 solid 1px;
+
+}
+
+/* ================= INDEX (MOBILE) ================= */
+.testo-intro {
+/*  position:absolute;
+  top: 3000px;*/
+  display: none;
+}
+
+.index {
+  height: 100vh;
+  width: calc(100% - 20px);
+  position: absolute;
+  top:0px;
+  overflow-y: auto; /* Permette lo scorrimento verticale su mobile */
+  display: block; 
+  padding-top: calc(30vh - 15px); /* Spazio per non sovrapporsi alla navbar */
+  text-align: center;
+}
+
+.index::-webkit-scrollbar {
+    display: none;
+}
+
+/* ================= WRAPPER (MOBILE) ================= */
+.project-wrapper {
+  display: flex;
+  align-items: flex-start; /* Fondamentale per far funzionare lo sticky */
+  width: 100%;
+  margin-bottom: 30vh; /* Spazio tra un progetto e l'altro a fine scorrimento */
+}
+
+/* ================= ITEM (MOBILE) ================= */
+.index-item {
+  height: 70vh; 
+  display: flex;
+  justify-content: space-between;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  
+  /* L'EFFETTO STICKY */
+  position: sticky;
+  top: 0px; /* Si incolla a 10px dal margine superiore durante lo scorrimento */
+}
+
+.index-item-number {
+  writing-mode: horizontal-tb; 
+  transform: rotate(180deg);
+  text-align: center;
+}
+
+/* ================= CONTENT (MOBILE) ================= */
+.index-content {
+  width: calc(100%); /* Prende lo spazio rimanente a destra del titolo */
+  padding-left: 10px; /* Distanza tra titolo e immagini */
+  
+  display: block; /* Su mobile sono tutti visibili a scorrimento, annulla il JS */
+  height: auto;
+  overflow: visible; /* Non scorrono internamente, ma insieme alla pagina */
+}
+
+.index-content img, .index-content video {
+  max-width: 100%;
+  display: block;
+}
+
+
+@media screen and (min-width: 768px) {
+
+  /* Fa "scomparire" strutturalmente il wrapper su desktop, 
+     mantenendo intatto il tuo layout originale e il Javascript! */
+  .project-wrapper {
+    display: contents; 
+  }
+
+/* ================================================================================================ DESKTOP */
+
+a{
+  color:#ff0000;
+  text-decoration: none;
+
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ================ NAVBAR (DESKTOP) ================ */
+
+.navbar {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  position: relative; /* Attiva l'uso dello z-index */
+  z-index: 10;
+}
+
+.nav-about {
+  width: calc((100% / 12) * 2);
+  text-align: left;
+  border: 0px;
+}
+
+.nav-projects {
+  width: calc((100% / 12) * 10);
+  display: flex;
+  justify-content: space-between;
+  border: 0px;
+}
+
+/* ================= INDEX (DESKTOP) ================= */
+
+.index {
+  height: 100vh;
+  width: 100%;
+  position: absolute;
+  right: 10px;
+  top:0px;
+  margin: 0px;
+  Padding: 0px;
+
+  display: flex;
+  justify-content: flex-end; /* Assicura che gli elementi partano da destra */
+
+}
+
+/* ================= ITEM (DESKTOP) ================= */
+
+
+
+.testo-intro {
+  display: flex;
+  position: relative;
+  top: 0px;
+  left: 0px;
+  width: calc(((100% / 12) * 10) - 125px);
+  margin-top: calc(30vh - 10px);
+  text-align: left;
+}
+
+.index-item{
+/* Non usare più width per la lunghezza, usa height per l'estensione verticale */
+  height: 70vh; /* Puoi usare percentuali, vh o px per decidere quanto deve essere "lunga" la colonna */
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  /* Imposta il flusso del layout in verticale in modo nativo */
+  writing-mode: vertical-rl;
+  /* Capovolge il testo di 180° per ottenere l'esatta direzione di lettura che avevi con i -90deg */
+  transform: rotate(180deg);
+  /* border-right: #000000 solid 2px;*/
+  margin-top: calc(30vh - 10px);
+  Padding: 0px;
+}
+
+.index-item:hover{
+  color:#000000;
+  background-color: #ff0000;
+    /* border-right: #000000 solid 2px;*/
+}
+
+.index-item-number{
+  writing-mode: horizontal-tb; 
+  transform: rotate(180deg);
+  text-align: center;
+}
+
+.index-content{
+  padding-top: calc((30vh) - 10px);
+  padding-bottom: 10px;
+  height: 100%;
+  text-align: center;
+  width: calc(((100vW/12)*10) - 120px);
+  height:auto;
+  overflow: scroll;
+
+  /* Nasconde la barra di scorrimento su Firefox e IE/Edge */
+  scrollbar-width: none; 
+  -ms-overflow-style: none; 
+
+  display: none;
+}
+
+.index-content.active {
+  display: block;
+  padding-left: 0px;
+}
+
+.text-content{
+  width: 50%;
+  margin-left:25%;
+  text-align: center;
+}
+
+  /* 3. RIMOZIONE VISIVA DELLA MANOPOLA (Webkit) */
+  /* Nasconde la barra di scorrimento su browser come Chrome, Safari e Opera 
+    mantenendo comunque intatta la funzionalità di scroll col mouse o col tocco */
+.index-content::-webkit-scrollbar {
+    display: none;
+}
+
+/*
+.index-content img {
+  display: block;
+  height: 70vh;
+  width: auto;
+  margin: 0 auto;
+}*/
+
+.findmore{
+  cursor: pointer;
+}
+
+.moretext{
+  display: none;
+}
+
+.moretext.active{
+  display: block;
+}
+/* ================= COLONNE (GUIDE) ================= */
+
+.col-1 { left: calc((100% / 12) * 0); }
+.col-2 { left: calc((100% / 12) * 1); }
+.col-3 { left: calc((100% / 12) * 2); }
+.col-4 { left: calc((100% / 12) * 3); }
+.col-5 { left: calc((100% / 12) * 4); }
+.col-6 { left: calc((100% / 12) * 5); }
+.col-7 { left: calc((100% / 12) * 6); }
+.col-8 { left: calc((100% / 12) * 7); }
+.col-9 { left: calc((100% / 12) * 8); }
+.col-10 { left: calc((100% / 12) * 9); }
+.col-11 { left: calc((100% / 12) * 10); }
+.col-12 { left: calc((100% / 12) * 11); }
+
+}

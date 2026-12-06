@@ -1,0 +1,250 @@
+/* ================= FONT ================== */
+
+@font-face {
+  font-family: 'Geist';
+  src: url('../Fonts/Geist-Regular.ttf');
+}
+
+/* ================= RESET ================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 10px;
+  background: #000000;
+  color: #ff0000;
+  font-family: 'Geist', sans-serif;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+a{
+  color:#ff0000;
+  text-decoration: underline;
+}
+
+/* ================ NAVBAR (MOBILE) ================ */
+
+.navbar a {
+  text-decoration: none;
+}
+
+.navbar {
+  width: calc(100% - 20px);
+  justify-content: space-between;
+  position: absolute; /* Attiva l'uso dello z-index */
+  z-index: 10;
+}
+
+.nav-about {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: #ff0000 solid 1px;
+}
+
+.nav-projects {
+  width: 100%;
+  text-align: center;
+  border-bottom: #ff0000 solid 1px;
+}
+
+
+/* ================= PRESENTATION (MOBILE) ================= */
+
+.presentation {
+  display: block;
+  width: 100%;
+  align-items: flex-start;
+}
+
+.lettera-g {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.description {
+  width: 100%;
+  text-align: center;
+}
+
+.lettera-p {
+  width: 100%;
+  text-align: center;
+  margin-top: 14px;
+}
+
+/* ================= PORTRAIT (MOBILE) ================= */
+
+.portrait{
+  width: 170px;
+  height: auto;
+  margin: 14px;
+}
+
+/* ================= CONTACTS (MOBILE) ================= */
+
+.contacts{
+  width: 100%;
+  position:absolute;
+  bottom: 10px;
+}
+
+/* ================= INDEX (MOBILE) ================= */
+
+
+.index {
+  margin-top: calc(30vh - 10px);
+  Padding: 0px;
+  height: calc(70vh - 3px);
+  width: calc(100% - 20px);
+  position: absolute;
+  left: 10px;
+  top:0px;
+  display: block;
+  display:flex;
+  justify-content: space-between;
+  flex-direction: column;
+  text-align: center;
+}
+
+.index::-webkit-scrollbar {
+    display: none;
+}
+
+
+@media screen and (min-width: 768px) {
+
+  /* Fa "scomparire" strutturalmente il wrapper su desktop, 
+     mantenendo intatto il tuo layout originale e il Javascript! */
+  .project-wrapper {
+    display: contents; 
+  }
+
+/* ================================================================================================ DESKTOP */
+
+a{
+  color:#ff0000;
+  text-decoration: none;
+
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ================ NAVBAR (DESKTOP) ================ */
+
+.navbar {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  position: relative;
+  z-index: 10;
+}
+
+.nav-about {
+  width: calc((100% / 12) * 10);
+  display: flex;
+  justify-content: space-between;
+  border: 0px;
+}
+
+.nav-projects {
+  width: calc((100% / 12) * 2);
+  display: flex;
+  justify-content: flex-end;
+  border: 0px;
+}
+
+
+/* ================= PRESENTATION (DESKTOP) ================= */
+
+.presentation {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+}
+
+.lettera-g {
+  width: 25%;
+  text-align: left;
+}
+
+.description {
+  width: 50%;
+  text-align: center;
+}
+
+.lettera-p {
+  width: 25%;
+  text-align: right;
+  margin-top: 0;
+  margin-right: 6px;
+}
+
+/* ================= PORTRAIT (DESKTOP) ================= */
+
+.gallery-container {
+  position: relative;
+  margin: 0 auto;
+  margin-top: 14px;
+  width: 25%;
+  height: 30vh;
+  overflow: hidden;
+  outline: none;
+}
+
+#luma-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ================= CONTACTS (DESKTOP) ================= */
+
+.contacts{
+  width: 100%;
+  position:absolute;
+  bottom: 10px;
+}
+
+/* ================= INDEX (DESKTOP) ================= */
+
+
+.index {
+  margin-top: calc(30vh - 10px);
+  Padding: 0px;
+  height: calc(70vh - 3px);
+  width: calc(((100vw / 12) * 10) - 10px );
+  position: absolute;
+  left: 10px;
+  top:0px;
+  display: block;
+  display:flex;
+  justify-content: space-between;
+  flex-direction: column;
+  text-align: center;
+}
+
+/* ================= COLONNE (GUIDE) ================= */
+
+.col-1 { left: calc((100% / 12) * 0); }
+.col-2 { left: calc((100% / 12) * 1); }
+.col-3 { left: calc((100% / 12) * 2); }
+.col-4 { left: calc((100% / 12) * 3); }
+.col-5 { left: calc((100% / 12) * 4); }
+.col-6 { left: calc((100% / 12) * 5); }
+.col-7 { left: calc((100% / 12) * 6); }
+.col-8 { left: calc((100% / 12) * 7); }
+.col-9 { left: calc((100% / 12) * 8); }
+.col-10 { left: calc((100% / 12) * 9); }
+.col-11 { left: calc((100% / 12) * 10); }
+.col-12 { left: calc((100% / 12) * 11); }
+
+}
